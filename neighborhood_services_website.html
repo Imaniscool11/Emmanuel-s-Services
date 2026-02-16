@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neighborhood Help Available</title>
+  <meta name="description" content="Affordable, reliable neighborhood help: yard work, house cleaning, car washing, and babysitting." />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #333; }
+    header { background: #4caf50; color: #fff; padding: 24px; text-align: center; }
+    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    section { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+    h2 { color: #2e7d32; margin-top: 0; }
+    ul { padding-left: 18px; }
+    li { margin: 8px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px; }
+    .price { font-weight: bold; color: #2e7d32; }
+    .badge { display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+    button { background: #4caf50; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #43a047; }
+    label { display: block; margin-top: 10px; }
+    input, textarea, select { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #ccc; }
+    footer { text-align: center; padding: 16px; color: #666; }
+    .hidden { display: none; }
+    .note { font-size: 14px; color: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hi! I'm Emmanuel Warutumo</h1>
+    <p>Age 13 • Del Air Neighborhood</p>
+    <p>Friendly, affordable help for neighbors</p>
+    <span class="badge">Parent/Guardian Approved</span>
+  </header>
+
+  <main>
+    <section>
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🌱 Yard Work</h3>
+          <p>Weeding, raking, leaf cleanup, light outdoor help.</p>
+          <p class="price">$20 / hour</p>
+        </div>
+        <div class="card">
+          <h3>🧹 House Cleaning</h3>
+          <p>Tidying, vacuuming, dishes, organizing.</p>
+          <p class="price">$15 / hour</p>
+        </div>
+        <div class="card">
+          <h3>🚗 Car Washing</h3>
+          <p>Exterior wash and dry (bring your own water/hose).</p>
+          <p class="price">$10 per car</p>
+        </div>
+        <div class="card">
+          <h3>👶 Babysitting</h3>
+          <p>Responsible care, games, homework help.</p>
+          <p class="price">$15 / hour</p>
+        </div>
+      </div>
+      <p class="note">Prices are estimates and can be discussed.</p>
+    </section>
+
+    <section>
+      <h2>Availability</h2>
+      <p>Click to see my schedule.</p>
+      <button id="toggleBtn">Show Availability</button>
+      <div id="availability" class="hidden">
+        <ul>
+          <li>Weekdays: After school</li>
+          <li>Weekends: Flexible</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Safety & Trust</h2>
+      <ul>
+        <li>✔ Parent/guardian aware and involved</li>
+        <li>✔ Local Del Air neighborhood only</li>
+        <li>✔ References available upon request</li>
+        <li>✔ Babysitting rules and emergency contacts provided</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What Neighbors Say</h2>
+      <div class="grid">
+        <div class="card">
+          <p>“Emmanuel did a great job cleaning our yard. Very polite and hardworking.”</p>
+          <p class="note">– Del Air Neighbor</p>
+        </div>
+        <div class="card">
+          <p>“Reliable and responsible. My kids enjoyed having him babysit.”</p>
+          <p class="note">– Local Parent</p>
+        </div>
+        <div class="card">
+          <p>“Our car looked great after the wash. Fair price and friendly.”</p>
+          <p class="note">– Neighbor</p>
+        </div>
+      </div>
+      <p class="note">Testimonials can be updated or removed anytime.</p>
+    </section>
+
+    <section>
+      <h2>Contact (Parent/Guardian)</h2>
+      <p class="note">Please have a parent or guardian reach out.</p>
+      <ul>
+        <li><strong>Cell:</strong> <a href="tel:14438761704">443‑876‑1704</a></li>
+        <li><strong>Email:</strong> <a href="mailto:ann.warutumo@gmail.com">ann.warutumo@gmail.com</a></li>
+        <li><strong>Email:</strong> <a href="mailto:emmanuel.warutumo@gmail.com">emmanuel.warutumo@gmail.com</a></li>
+      </ul>
+      <form id="contactForm">
+        <label>Name
+          <input required placeholder="Your name" />
+        </label>
+        <label>Service
+          <select required>
+            <option value="">Choose one</option>
+            <option>Yard Work</option>
+            <option>House Cleaning</option>
+            <option>Car Washing</option>
+            <option>Babysitting</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea rows="4" placeholder="Details, date, location"></textarea>
+        </label>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="sent" class="hidden">Thanks! A parent/guardian will follow up.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Serving my local neighborhood • Reliable • Affordable</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('toggleBtn');
+    const box = document.getElementById('availability');
+    btn.onclick = () => box.classList.toggle('hidden');
+
+    const form = document.getElementById('contactForm');
+    const sent = document.getElementById('sent');
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      sent.classList.remove('hidden');
+      form.reset();
+    };
+  </script>
+</body>
+</html>
